@@ -1,0 +1,30 @@
+name: Employee Portal CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+
+      - name: Verify application files
+        run: |
+          test -f index.html
+          test -f Dockerfile
+          echo "Application files verified"
+
+      - name: Build Docker image
+        run: docker build -t employee-portal:latest .
+
+      - name: Verify Docker image
+        run: docker image inspect employee-portal:latest
